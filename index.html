@@ -1,38 +1,267 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<meta charset="utf-8">
+<title>Fares Sallam, Flutter Developer</title>
+<meta name="claude:search" content="Personal portfolio website of a Flutter developer, with a dark studio-portrait opening, project descriptions showing each app's user roles, work history, skills, recommendations and contact details. Visitors read about the work, open the CV and get in touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fares Sallam is a Flutter developer in Saudi Arabia with 2 years of experience in ride-hailing, healthcare, learning and restaurant apps. Available immediately.">
+<meta property="og:title" content="Fares Sallam, Flutter Developer">
+<meta property="og:description" content="Ride-hailing, healthcare, learning and restaurant apps built with Flutter, Firebase and PHP/MySQL. Based in Saudi Arabia, available immediately.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://faressallam75.github.io/portfolio/">
+<meta property="og:image" content="https://faressallam75.github.io/portfolio/assets/fares.jpg">
+<link rel="canonical" href="https://faressallam75.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--night:#08090b;--ink:#0f1b2d;--soft:#4a5568;--blue:#0b5cad;--sky:#8cc6fa;--line:#d3dae3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Alexandria,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px,calc((100vw - 1200px)/2))}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-bottom:clamp(28px,4vw,52px)}
+h3{font-size:clamp(23px,2.6vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+.hero{background:var(--night);color:#fff;position:relative;min-height:min(780px,100svh);display:flex;flex-direction:column;padding-block:0;overflow:hidden}
+.hero img{position:absolute;right:max(0px,calc((100vw - 1320px)/2));bottom:0;height:100%;width:54%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,transparent,#000 28%);mask:linear-gradient(90deg,transparent,#000 28%)}
+nav{position:relative;display:flex;justify-content:flex-end;gap:4px 28px;padding-block:18px;margin-right:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;color:#dfe5ec}
+nav a:hover{color:#fff;text-decoration:underline}
+.intro{position:relative;margin-block:auto;padding-block:32px 72px;max-width:600px}
+h1{font-size:clamp(46px,7.4vw,92px);line-height:1;font-weight:600;letter-spacing:-.035em}
+.intro p{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:#dfe5ec;margin:24px 0 32px;max-width:32em}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;font-weight:500;text-decoration:none;border:1.5px solid #fff;color:#fff}
+.btn:hover{background:#ffffff22}
+.btn.main{background:#fff;color:var(--night)}
+.btn.main:hover{background:var(--sky);border-color:var(--sky)}
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+.facts{background:var(--blue);color:#fff;padding-block:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.facts dt{font-size:14px;color:#d5e7f8}
+.facts dd{font-size:18px;font-weight:500;line-height:1.35}
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/portfolio/">
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,88px);padding-block:44px;border-top:1px solid var(--line)}
+.app:last-child{padding-bottom:0}
+.app .what{color:var(--soft);margin:12px 0 18px;max-width:36em}
+.app li{padding-left:20px;position:relative;margin-top:8px;max-width:38em}
+.app li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--blue)}
+.meta{font-size:15px;color:var(--soft);margin-top:6px}
+.roles{display:grid;gap:10px;align-content:start}
+.roles li{background:#edf3fa;border-radius:10px;padding:14px 18px;margin:0;max-width:none}
+.roles li::before{content:none}
+.roles b{display:block;font-weight:600}
+.roles span{color:var(--soft);font-size:15px}
+.stack{font-size:15px;color:var(--soft);margin-top:18px}
+.lead{background:var(--ink);color:#fff}
+.lead .app{border:0;padding:0}
+.lead h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
+.lead .what,.lead .meta,.lead .stack,.lead .roles span{color:#c3cfdd}
+.lead .roles li{background:#1b2c45}
+.lead .app li::before{background:var(--sky)}
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 40px;padding-block:24px;border-top:1px solid var(--line)}
+.job time,.job .when{color:var(--soft)}
+.job h3{font-size:20px}
+.job p{color:var(--soft);max-width:44em;margin-top:4px}
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="portfolio">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+.sky{background:#e3effb}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+.skills h3{font-size:19px;margin-bottom:8px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+blockquote{font-size:17px}
+figcaption{margin-top:16px;font-weight:600}
+figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+.contact{background:var(--blue);color:#fff}
+.contact h2{margin-bottom:16px}
+.contact>p{font-size:18px;max-width:36em;color:#e3effb}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:36px}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding-block:12px;border-top:1px solid #ffffff55;text-decoration:none}
+.ways a:hover span{text-decoration:underline}
+.ways b{font-weight:500;color:#d5e7f8}
+.ways span{font-weight:500;overflow-wrap:anywhere}
 
-  <title>portfolio</title>
-  <link rel="manifest" href="manifest.json">
+@media(max-width:820px){
+ .app,.skills,.quotes,.ways{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .job{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:641px) and (max-width:900px){.intro{max-width:50%}.hero img{width:56%}}
+@media(max-width:640px){
+ nav{gap:0 18px;margin:0;justify-content:space-between}
+ .hero{min-height:0}
+ .hero img{position:relative;order:2;right:auto;width:calc(100% + 40px);margin:0 -20px;height:auto;aspect-ratio:1/1;-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
+ .intro{padding-block:20px 8px;margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+<header class="hero band">
+  <img src="assets/fares.jpg" width="1050" height="1204" alt="Fares Sallam in a black suit" fetchpriority="high">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="intro">
+    <h1>Fares Sallam</h1>
+    <p>Flutter developer in Saudi Arabia. I build ride-hailing, healthcare, learning and restaurant apps with Flutter, Firebase and PHP/MySQL APIs.</p>
+    <div class="go"><a class="btn main" href="assets/Fares_Sallam_CV.pdf">Open my CV</a><a class="btn" href="mailto:faressallam75@gmail.com">Email me</a></div>
+  </div>
+</header>
+
+<main>
+<dl class="facts band">
+  <div><dt>Experience</dt><dd>2 years</dd></div>
+  <div><dt>Based in</dt><dd>Sakaka, Al Jawf</dd></div>
+  <div><dt>Open to</dt><dd>Relocation in KSA, or remote</dd></div>
+  <div><dt>Start</dt><dd>Immediately, transferable iqama</dd></div>
+</dl>
+
+<section class="lead band" id="work">
+  <article class="app">
+    <div>
+      <h3>Waslni Drive</h3>
+      <p class="meta">Ride-hailing app for Android, in beta. Asbar, 2026</p>
+      <p class="what">Connects riders and drivers, with separate accounts for each and live tracking on the map.</p>
+      <ul>
+        <li>Built the sign-in flows for each role and integrated Google Maps with real-time GPS tracking.</li>
+        <li>Redesigned the Firestore data model around Firebase Auth user IDs and enforced access with Security Rules.</li>
+        <li>Built a monthly loyalty discount system with four badge tiers.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="roles">
+        <li><b>Rider</b><span>Follows the trip live and earns loyalty discounts</span></li>
+        <li><b>Driver</b><span>Signs in to a separate account and shares location</span></li>
+      </ul>
+      <p class="stack">Flutter, Firebase Auth, Cloud Firestore, Security Rules, Google Maps API</p>
+    </div>
+  </article>
+</section>
+
+<section class="band" aria-labelledby="more">
+  <h2 id="more">More apps I have worked on</h2>
+  <article class="app">
+    <div>
+      <h3>Qudurat</h3>
+      <p class="meta">Aptitude test app, in development. Asbar, 2026</p>
+      <p class="what">Students practise timed aptitude quizzes that their teachers create.</p>
+      <ul>
+        <li>Building three roles on one PHP/MySQL REST API, with account approval.</li>
+        <li>Added timed, auto-graded quizzes, student rankings and rewards.</li>
+        <li>Integrated an AI chat assistant and voice/video calls.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="roles">
+        <li><b>Admin</b><span>Approves accounts</span></li>
+        <li><b>Teacher</b><span>Creates sections and questions with images</span></li>
+        <li><b>Student</b><span>Takes timed quizzes and climbs the rankings</span></li>
+      </ul>
+      <p class="stack">Flutter, Cubit, PHP, MySQL, ZEGOCLOUD</p>
+    </div>
+  </article>
+  <article class="app">
+    <div>
+      <h3>Doctory</h3>
+      <p class="meta">Doctor appointment app. Palcode client project, 2025</p>
+      <p class="what">Patients find a nearby doctor, book, and talk to them inside the app.</p>
+      <ul>
+        <li>Implemented doctor search by specialty and distance with Google Maps.</li>
+        <li>Integrated in-app chat, voice/video calls and push notifications.</li>
+        <li>Structured the code with Cubit, the repository pattern and GetIt.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="roles">
+        <li><b>Patient</b><span>Searches, books and tracks appointments</span></li>
+        <li><b>Doctor</b><span>Approves and reschedules appointments</span></li>
+      </ul>
+      <p class="stack">Flutter, Cubit, GetIt, Hive, PHP, MySQL, Google Maps, ZEGOCLOUD, FCM</p>
+    </div>
+  </article>
+  <article class="app">
+    <div>
+      <h3>Resto</h3>
+      <p class="meta">Restaurant management app. Palcode client project, 2025</p>
+      <p class="what">An existing app I restructured so the client could keep adding features.</p>
+      <ul>
+        <li>Refactored it into a layered architecture with Cubit, the repository pattern and GetIt.</li>
+        <li>Moved order and invoice management to PHP REST APIs.</li>
+        <li>Delivered fixes and features the client asked for.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="roles">
+        <li><b>Restaurant team</b><span>Manages orders, invoices, tables and the menu</span></li>
+      </ul>
+      <p class="stack">Flutter, Cubit, Dio, GetIt, PHP REST API</p>
+    </div>
+  </article>
+  <article class="app">
+    <div>
+      <h3>E-commerce system</h3>
+      <p class="meta">Three connected apps. IT Share internship, 2025</p>
+      <p class="what">One order moves through three apps, from the cart to the customer's door.</p>
+      <ul>
+        <li>Implemented product and category management in the admin app.</li>
+        <li>Implemented the shopping cart and the order handoff to delivery drivers.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="roles">
+        <li><b>Customer app</b><span>Adds products to the cart and places the order</span></li>
+        <li><b>Admin app</b><span>Approves and prepares the order</span></li>
+        <li><b>Delivery app</b><span>Accepts the order and delivers it</span></li>
+      </ul>
+      <p class="stack">Flutter, GetX, PHP API, FCM</p>
+    </div>
+  </article>
+</section>
+
+<section class="band sky" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Mobile</h3><p>Flutter, Dart, responsive UI, Material Design</p></div>
+    <div><h3>State and architecture</h3><p>BLoC, Cubit, GetX, Clean Architecture, repository pattern, GetIt</p></div>
+    <div><h3>Firebase</h3><p>Authentication, Cloud Firestore, Security Rules, Cloud Messaging</p></div>
+    <div><h3>Backend and data</h3><p>REST APIs, PHP, MySQL, SQLite, Hive, basic Python</p></div>
+    <div><h3>Integrations</h3><p>Google Maps, live GPS tracking, push notifications, voice/video calls, in-app chat</p></div>
+    <div><h3>Workflow</h3><p>Git, GitHub, GitHub Actions, and AI coding tools (Claude, Codex)</p></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <h2>Experience</h2>
+  <div class="job"><span class="when">Jan 2026 to present</span><div><h3>Flutter Developer, Asbar</h3><p>Developing Waslni Drive and Qudurat.</p></div></div>
+  <div class="job"><span class="when">Jul to Dec 2025</span><div><h3>Freelance Flutter Developer, Palcode</h3><p>Remote client projects: Resto and Doctory.</p></div></div>
+  <div class="job"><span class="when">Mar to Jul 2025</span><div><h3>Flutter Developer Intern, IT Share</h3><p>Customer, admin and delivery apps for an e-commerce system.</p></div></div>
+  <div class="job"><span class="when">2019 to 2023</span><div><h3>B.Sc. in Computer Science</h3><p>El Nile Academy, Egypt. Languages: Arabic (native), English (professional working proficiency).</p></div></div>
+</section>
+
+<section class="band sky">
+  <h2>What colleagues say</h2>
+  <div class="quotes">
+    <figure><blockquote>“What strikes me the most about his work is his ability to write clean and reusable codes with best practices.”</blockquote><figcaption>Ahmed Ali Omar<span>Worked with Fares on two Flutter projects</span></figcaption></figure>
+    <figure><blockquote>“His flutter skill is amazing as well as his professionalism and being a good team player.”</blockquote><figcaption>Mohamed Rabie<span>Graduation and freelance projects</span></figcaption></figure>
+    <figure><blockquote>“He's a valuable addition to any organization. I worked with him on our graduation project and look forward to working with him in the future.”</blockquote><figcaption>Mahmoud Fathalla<span>Graduation project</span></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="contact band" id="contact">
+  <h2>Hiring a Flutter developer?</h2>
+  <p>I can start immediately in Riyadh, Jeddah, Dammam, Al Jawf or remotely.</p>
+  <div class="ways">
+    <a href="mailto:faressallam75@gmail.com"><b>Email</b><span>faressallam75@gmail.com</span></a>
+    <a href="tel:+966562668171"><b>Phone</b><span>+966 56 266 8171</span></a>
+    <a href="https://www.linkedin.com/in/fares-sallam-0459711b6/"><b>LinkedIn</b><span>fares-sallam-0459711b6</span></a>
+    <a href="https://github.com/FaresSallam75"><b>GitHub</b><span>FaresSallam75</span></a>
+  </div>
+</footer>
 </body>
 </html>

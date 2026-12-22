@@ -2,7 +2,7 @@
 
 Live at https://faressallam75.github.io/portfolio/
 
-A plain HTML page with no build step. Edit `index.html`, push to `main`, and GitHub Pages publishes it.
+A plain HTML page with no build step. Edit `index.html`, push to `master`, and GitHub Pages publishes it.
 
 - `assets/Fares_Sallam_CV.pdf`: replace this file (same name) to update the CV.
 - `assets/fares.jpg`: portrait.

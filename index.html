@@ -69,10 +69,15 @@ h1{font-size:clamp(46px,7.4vw,92px);line-height:1;font-weight:600;letter-spacing
 .own h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
 .own .what,.own .meta,.own .stack{color:#cfe0d8}
 .own .app li::before{background:#e2c078}
-.own .btn,.lead .btn{margin-top:26px}
-.own .btn:hover,.lead .btn:hover{background:#ffffff22}
+.own .btn,.lead .btn,.quiz .btn{margin-top:26px}
+.own .btn:hover,.lead .btn:hover,.quiz .btn:hover{background:#ffffff22}
+.quiz{background:#322c7a;color:#fff}
+.quiz .app{border:0;padding:0;align-items:center}
+.quiz h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
+.quiz .what,.quiz .meta,.quiz .stack{color:#d6d4f0}
+.quiz .app li::before{background:#a5a2ff}
 h3 [lang=ar]{font-size:.75em;white-space:nowrap}
-.own .meta,.lead .meta{margin-top:18px}
+.own .meta,.lead .meta,.quiz .meta{margin-top:18px}
 .shots{display:flex;justify-content:center;gap:clamp(14px,2.4vw,28px)}
 .shots img{width:min(46%,236px);height:auto;border-radius:15%/6.7%}
 
@@ -176,28 +181,30 @@ figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
   </article>
 </section>
 
-<section class="band" aria-labelledby="more">
-  <h2 id="more">More apps I have worked on</h2>
+<section class="quiz band">
   <article class="app">
     <div>
-      <h3>Qudurat</h3>
+      <h3>Qudurat <span lang="ar" dir="rtl">قدرات</span></h3>
       <p class="meta">Aptitude test app, in development. Asbar, 2026</p>
-      <p class="what">Students practise timed aptitude quizzes that their teachers create.</p>
+      <p class="what">One Arabic app for students, teachers and admins. Students take timed quizzes, move up level by level and learn from their mistakes.</p>
       <ul>
-        <li>Building three roles on one PHP/MySQL REST API, with account approval.</li>
-        <li>Added timed, auto-graded quizzes, student rankings and rewards.</li>
-        <li>Integrated an AI chat assistant and voice/video calls.</li>
+        <li>Moved grading to the server, so the correct answer stays hidden until the student responds.</li>
+        <li>Built three levels per section that unlock with a passing score, plus points, rewards and practice on past mistakes.</li>
+        <li>Added Excel question import that checks the file and lists rejected rows with the reason.</li>
+        <li>Integrated a Gemini AI assistant, called from the server with a daily limit per student.</li>
       </ul>
+      <p class="stack">Flutter, Cubit, GetIt, Dio, PHP, MySQL, Gemini API</p>
+      <a class="btn" href="https://github.com/FaresSallam75/qaudrat_test">See Qudurat on GitHub</a>
     </div>
-    <div>
-      <ul class="roles">
-        <li><b>Admin</b><span>Approves accounts</span></li>
-        <li><b>Teacher</b><span>Creates sections and questions with images</span></li>
-        <li><b>Student</b><span>Takes timed quizzes and climbs the rankings</span></li>
-      </ul>
-      <p class="stack">Flutter, Cubit, PHP, MySQL, ZEGOCLOUD</p>
+    <div class="shots">
+      <img src="assets/qudurat-levels.webp" width="540" height="1212" loading="lazy" alt="Qudurat section levels: beginner passed, intermediate open and advanced locked">
+      <img src="assets/qudurat-questions.webp" width="540" height="1212" loading="lazy" alt="Qudurat teacher screen with the question list, level filters and Excel import">
     </div>
   </article>
+</section>
+
+<section class="band" aria-labelledby="more">
+  <h2 id="more">More apps I have worked on</h2>
   <article class="app">
     <div>
       <h3>Doctory</h3>

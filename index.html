@@ -69,15 +69,21 @@ h1{font-size:clamp(46px,7.4vw,92px);line-height:1;font-weight:600;letter-spacing
 .own h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
 .own .what,.own .meta,.own .stack{color:#cfe0d8}
 .own .app li::before{background:#e2c078}
-.own .btn,.lead .btn,.quiz .btn{margin-top:26px}
+.own .btn,.lead .btn,.quiz .btn,.clinic .btn{margin-top:26px}
 .own .btn:hover,.lead .btn:hover,.quiz .btn:hover{background:#ffffff22}
 .quiz{background:#322c7a;color:#fff}
 .quiz .app{border:0;padding:0;align-items:center}
 .quiz h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
 .quiz .what,.quiz .meta,.quiz .stack{color:#d6d4f0}
 .quiz .app li::before{background:#a5a2ff}
+.clinic{background:#dfe3ff}
+.clinic .app{border:0;padding:0;align-items:center}
+.clinic h3{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em}
+.clinic .app li::before{background:#4a54d6}
+.clinic .btn:hover{background:#ffffff88}
+.clinic .shots img{border-radius:9%/4.5%}
 h3 [lang=ar]{font-size:.75em;white-space:nowrap}
-.own .meta,.lead .meta,.quiz .meta{margin-top:18px}
+.own .meta,.lead .meta,.quiz .meta,.clinic .meta{margin-top:18px}
 .soon{display:inline-block;margin-top:18px;padding:5px 14px;border-radius:99px;background:#fff;color:var(--ink);font-size:14px;font-weight:500}
 .shots{display:flex;justify-content:center;gap:clamp(14px,2.4vw,28px)}
 .shots img{width:min(46%,236px);height:auto;border-radius:15%/6.7%}
@@ -207,27 +213,31 @@ figcaption span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
   </article>
 </section>
 
-<section class="band" aria-labelledby="more">
-  <h2 id="more">More apps I have worked on</h2>
+<section class="clinic band">
   <article class="app">
     <div>
-      <h3>Doctory</h3>
-      <p class="meta">Doctor appointment app. Palcode client project, 2025</p>
-      <p class="what">Patients find a nearby doctor, book, and talk to them inside the app.</p>
+      <h3>Doctory <span lang="ar" dir="rtl">دكتوري</span></h3>
+      <p class="soon">Pre-release</p>
+      <p class="meta">Doctor appointment app. Palcode client project, 2025, reworked in December 2026</p>
+      <p class="what">Patients find a doctor, book a free slot and consult by chat, voice or video call, in Arabic and English.</p>
       <ul>
-        <li>Implemented doctor search by specialty and distance with Google Maps.</li>
-        <li>Integrated in-app chat, voice/video calls and push notifications.</li>
-        <li>Structured the code with Cubit, the repository pattern and GetIt.</li>
-      </ul>
-    </div>
-    <div>
-      <ul class="roles">
-        <li><b>Patient</b><span>Searches, books and tracks appointments</span></li>
-        <li><b>Doctor</b><span>Approves and reschedules appointments</span></li>
+        <li>Implemented doctor search by specialty and distance, in-app chat, voice/video calls and visit reminders.</li>
+        <li>Prevented double booking with a unique database key that allows one booking per slot.</li>
+        <li>Secured accounts with expiring access tokens and bcrypt password hashing.</li>
+        <li>Added admin review of medical licences before doctors are listed.</li>
       </ul>
       <p class="stack">Flutter, Cubit, GetIt, Hive, PHP, MySQL, Google Maps, ZEGOCLOUD, FCM</p>
+      <a class="btn" href="https://github.com/FaresSallam75/doctory_app">See Doctory on GitHub</a>
+    </div>
+    <div class="shots">
+      <img src="assets/doctory-doctors.webp" width="540" height="1080" loading="lazy" alt="Doctory list of doctors with specialty, rating and experience">
+      <img src="assets/doctory-appointments.webp" width="540" height="1080" loading="lazy" alt="Doctory patient appointments with cancel and reschedule">
     </div>
   </article>
+</section>
+
+<section class="band" aria-labelledby="more">
+  <h2 id="more">More apps I have worked on</h2>
   <article class="app">
     <div>
       <h3>Resto</h3>
